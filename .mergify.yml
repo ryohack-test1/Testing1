@@ -1,0 +1,13 @@
+queue_rules:
+  - name: default
+    queue_conditions:
+      - check-success=dummy-ci
+
+merge_queue:
+  max_parallel_checks: 3
+  scopes:
+    - name: backend
+      conditions:
+        - files~=^src/
+      capacities:
+        max_parallel_checks: 1
